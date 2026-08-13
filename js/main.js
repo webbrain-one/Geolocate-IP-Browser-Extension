@@ -89,24 +89,26 @@ async function fetchGeoLocation() {
         timeout: checkInterval - 50
     });
 
-    var geoLocate6 = new GeoLocation6();
-    geoLocate6.fetch({
-        success: function () {
-            checkForLocationChange(geoLocate6, true);
-            if (badgeIndicator === 'ipv6' || (badgeIndicator === 'auto' && ipv4Error)) {
-                var country_code = geoLocate6.get('geoLocation').countryCode ? geoLocate6.get('geoLocation').countryCode : 'ERR';
-                setBadgeText(country_code);
-                setIcon(country_code);
-            }
-        },
-        error: function () {
-            if (badgeIndicator === 'ipv6' || ipv4Error) {
-                setBadgeText('ERR');
-                setIcon('ERR');
-            }
-        },
-        timeout: checkInterval - 50
-    });
+    if (badgeIndicator !== 'ipv4') {
+        var geoLocate6 = new GeoLocation6();
+        geoLocate6.fetch({
+            success: function () {
+                checkForLocationChange(geoLocate6, true);
+                if (badgeIndicator === 'ipv6' || (badgeIndicator === 'auto' && ipv4Error)) {
+                    var country_code = geoLocate6.get('geoLocation').countryCode ? geoLocate6.get('geoLocation').countryCode : 'ERR';
+                    setBadgeText(country_code);
+                    setIcon(country_code);
+                }
+            },
+            error: function () {
+                if (badgeIndicator === 'ipv6' || ipv4Error) {
+                    setBadgeText('ERR');
+                    setIcon('ERR');
+                }
+            },
+            timeout: checkInterval - 50
+        });
+    }
 
 }
 
